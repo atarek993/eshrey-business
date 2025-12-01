@@ -1,0 +1,214 @@
+═══════════════════════════════════════════════════════════════
+   ESHTERY BUSINESS ACADEMY - QUICK START GUIDE
+═══════════════════════════════════════════════════════════════
+
+🚀 GET STARTED IN 5 MINUTES
+
+Step 1: Database Setup
+─────────────────────────────────────────────────────────────
+1. Open phpMyAdmin: http://localhost/phpmyadmin
+2. Create new database: "eshtery_academy"
+3. Click "Import" tab
+4. Choose file: database/setup.sql
+5. Click "Go" button
+✓ Done! Database is ready with sample data.
+
+
+Step 2: Configure Database Connection
+─────────────────────────────────────────────────────────────
+Open: config/database.php
+
+Update these lines:
+    'DB_HOST' => 'localhost',        // Your MySQL host
+    'DB_NAME' => 'eshtery_academy',  // Database name
+    'DB_USER' => 'root',             // Your MySQL username
+    'DB_PASS' => '',                 // Your MySQL password
+
+✓ Save the file.
+
+
+Step 3: Configure Paymob (Payment Gateway)
+─────────────────────────────────────────────────────────────
+Open: config/payment.php
+
+Get your keys from: https://paymob.com/dashboard
+
+Update these lines:
+    'api_key' => 'YOUR_API_KEY',
+    'integration_id' => 'YOUR_INTEGRATION_ID',
+    'iframe_id' => 'YOUR_IFRAME_ID',
+    'hmac_secret' => 'YOUR_HMAC_SECRET',
+
+✓ Save the file.
+
+IMPORTANT: Set Callback URL in Paymob dashboard to:
+→ http://yourwebsite.com/payment_callback.php
+
+
+Step 4: Start the Server
+─────────────────────────────────────────────────────────────
+Option A: PHP Built-in Server
+   cd F:\Work\eshrey-business\css
+   php -S localhost:8000
+
+Option B: XAMPP/WAMP
+   - Start Apache and MySQL
+   - Access: http://localhost/css/
+
+✓ Server is running!
+
+
+Step 5: Test the System
+─────────────────────────────────────────────────────────────
+🌐 Open Browser: http://localhost:8000
+
+ADMIN LOGIN:
+   URL: http://localhost:8000/auth/login.php
+   Email: admin@eshterybusiness.com
+   Password: admin123
+
+STUDENT LOGIN:
+   URL: http://localhost:8000/auth/login.php
+   Email: student@test.com
+   Password: test123
+
+
+═══════════════════════════════════════════════════════════════
+   KEY URLS TO BOOKMARK
+═══════════════════════════════════════════════════════════════
+
+🏠 Homepage:          http://localhost:8000/index.php
+📚 Courses:           http://localhost:8000/courses.php
+🔐 Login:             http://localhost:8000/auth/login.php
+📝 Register:          http://localhost:8000/auth/register.php
+👨‍💼 Admin Dashboard:   http://localhost:8000/admin/index.php
+⚙️ Manage Courses:    http://localhost:8000/admin/courses.php
+
+
+═══════════════════════════════════════════════════════════════
+   DEFAULT ACCOUNTS (CHANGE PASSWORDS AFTER FIRST LOGIN!)
+═══════════════════════════════════════════════════════════════
+
+Administrator:
+   Email: admin@eshterybusiness.com
+   Password: admin123
+   Access: Full admin panel
+   (If login fails, run:
+      UPDATE users SET password = '$2y$10$uDLGOMDm6ltgv7RXb3ZPg.yrnn26Hj0dWbmUmE9bVB3x5l6SdWgZi'
+      WHERE email = 'admin@eshterybusiness.com'; )
+
+Student (Test):
+   Email: student@test.com
+   Password: test123
+   Access: Student features
+
+
+═══════════════════════════════════════════════════════════════
+   TEST PAYMENT CARDS (PAYMOB TEST MODE)
+═══════════════════════════════════════════════════════════════
+
+✅ SUCCESS CARD:
+   Card Number: 4987654321098769
+   CVV: 123
+   Expiry: Any future date (e.g., 12/26)
+   Name: Test User
+
+❌ FAILURE CARD:
+   Card Number: 2223000000000007
+   CVV: 123
+   Expiry: Any future date (e.g., 12/26)
+   Name: Test User
+
+
+═══════════════════════════════════════════════════════════════
+   COMMON ISSUES & SOLUTIONS
+═══════════════════════════════════════════════════════════════
+
+Problem: "Connection refused" or database error
+Solution: 
+   - Check MySQL is running
+   - Verify config/database.php settings
+   - Ensure database was imported correctly
+
+Problem: "Payment failed" immediately
+Solution:
+   - Check config/payment.php has correct API keys
+   - Verify Paymob account is in test mode
+   - Check callback URL is set in Paymob
+
+Problem: Can't upload course images
+Solution:
+   - Create folder: images/courses/
+   - Set permissions: chmod 755 images/courses/
+
+Problem: Email not sending
+Solution:
+   - Install PHPMailer (optional)
+   - Configure SMTP in includes/functions.php
+   - Or use external email service
+
+
+═══════════════════════════════════════════════════════════════
+   FOLDER PERMISSIONS (Linux/Mac)
+═══════════════════════════════════════════════════════════════
+
+Run these commands:
+   chmod 755 images/
+   chmod 755 images/courses/
+   chmod 644 config/database.php
+   chmod 644 config/payment.php
+
+
+═══════════════════════════════════════════════════════════════
+   WHAT'S INCLUDED
+═══════════════════════════════════════════════════════════════
+
+✅ Complete authentication system (login/register)
+✅ Course listing and details pages
+✅ Video player with playlist
+✅ Secure payment via Paymob (Visa/Mastercard)
+✅ Admin panel for managing courses
+✅ User enrollment tracking
+✅ Transaction logging
+✅ Email notifications
+✅ Progress tracking
+✅ Mobile responsive design
+✅ 8 database tables with sample data
+
+
+═══════════════════════════════════════════════════════════════
+   NEXT STEPS AFTER SETUP
+═══════════════════════════════════════════════════════════════
+
+1. Change admin password immediately
+2. Add your own courses via admin panel
+3. Upload course images to images/courses/
+4. Test complete purchase flow with test cards
+5. Set up real Paymob account for production
+6. Configure email settings for notifications
+7. Customize colors/logo in CSS files
+8. Add SSL certificate (HTTPS) before going live
+
+
+═══════════════════════════════════════════════════════════════
+   NEED HELP?
+═══════════════════════════════════════════════════════════════
+
+📖 Read: SETUP_GUIDE.md (detailed instructions)
+📖 Read: PROJECT_SUMMARY.md (complete documentation)
+
+📧 Email: academy@eshterybusiness.com
+📱 Phone: +20 106 333 9726
+💬 WhatsApp: https://wa.me/201063339726
+
+
+═══════════════════════════════════════════════════════════════
+   CONGRATULATIONS! 🎉
+═══════════════════════════════════════════════════════════════
+
+Your Eshtery Business Academy is ready to use!
+
+Happy Teaching! 📚✨
+
+═══════════════════════════════════════════════════════════════
+

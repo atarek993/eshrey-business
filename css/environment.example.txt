@@ -1,0 +1,59 @@
+# ===============================================
+# ESHTERY BUSINESS ACADEMY - ENVIRONMENT CONFIG
+# ===============================================
+# 
+# Instructions:
+# 1. Use this as a reference for your configuration
+# 2. Update the actual config files with these values
+# 3. Keep sensitive information secure
+#
+
+# ===============================================
+# DATABASE CONFIGURATION
+# ===============================================
+DB_HOST=localhost
+DB_NAME=eshtery_academy
+DB_USER=root
+DB_PASS=
+
+# ===============================================
+# PAYMOB PAYMENT GATEWAY
+# ===============================================
+# Get these from: https://paymob.com/dashboard
+PAYMENT_MODE=mock         # mock or live
+PAYMOB_API_KEY=your_api_key_here
+PAYMOB_INTEGRATION_ID=your_integration_id_here
+PAYMOB_IFRAME_ID=your_iframe_id_here
+PAYMOB_HMAC_SECRET=your_hmac_secret_here
+PAYMOB_CURRENCY=EGP
+
+# ===============================================
+# APPLICATION SETTINGS
+# ===============================================
+APP_NAME=Eshtery Business Academy
+APP_URL=http://localhost:8000
+APP_ENV=development
+APP_DEBUG=true
+
+# ===============================================
+# EMAIL CONFIGURATION (Optional)
+# ===============================================
+MAIL_FROM_ADDRESS=academy@eshterybusiness.com
+MAIL_FROM_NAME=Eshtery Academy
+
+# ===============================================
+# WHATSAPP & CONTACT
+# ===============================================
+WHATSAPP_NUMBER=+201063339726
+CONTACT_EMAIL=academy@eshterybusiness.com
+CONTACT_PHONE=+201063339726
+CONTACT_ADDRESS=12 Street 161, Maadi, Cairo
+
+# ===============================================
+# NOTES
+# ===============================================
+# - Change DEFAULT_ADMIN_PASSWORD immediately after setup
+# - Use strong passwords in production
+# - Enable HTTPS in production
+# - Keep sensitive information secure
+
